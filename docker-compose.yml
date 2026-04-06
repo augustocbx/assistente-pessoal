@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: agente_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: agente
+      POSTGRES_PASSWORD: agente
+      POSTGRES_DB: agente
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agente -d agente"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: agente_bot
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://agente:agente@postgres:5432/agente
+    volumes:
+      - ./credentials:/credentials:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      # Expose only when using webhook mode with a reverse proxy
+      - "8080:8080"
+
+volumes:
+  postgres_data:

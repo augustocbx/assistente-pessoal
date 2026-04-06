@@ -1,0 +1,33 @@
+# Telegram
+aiogram==3.7.0
+
+# LLM
+anthropic==0.28.0
+
+# Database
+sqlalchemy[asyncio]==2.0.30
+asyncpg==0.29.0
+alembic==1.13.1
+
+# Scheduler
+apscheduler==3.10.4
+
+# Web search
+duckduckgo-search==6.2.6
+
+# Gmail
+google-api-python-client==2.131.0
+google-auth-httplib2==0.2.0
+google-auth-oauthlib==1.2.0
+
+# Config
+pydantic-settings==2.3.4
+python-dotenv==1.0.1
+
+# Webhook server
+aiohttp==3.9.5
+
+# Utilities
+tenacity==8.3.0
+httpx==0.27.0
+structlog==24.2.0
