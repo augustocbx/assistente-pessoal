@@ -22,7 +22,7 @@ google-auth-oauthlib==1.2.0
 
 # Config
 pydantic-settings==2.3.4
-python-dotenv==1.0.1
+python-dotenv==1.2.2
 
 # Webhook server
 aiohttp==3.9.5
